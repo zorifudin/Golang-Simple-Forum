@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: SuperSecretPassword
+      MYSQL_DATABASE: fastcampus
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
